@@ -21,11 +21,11 @@ const UNSTABLE_CLASS_PREFIXES = [
 
 // 稳定的属性列表
 const STABLE_ATTRIBUTES = [
+  'data-testid',
+  'data-test',
+  'data-id',
   'id',
   'name',
-  'data-testid',
-  'data-id',
-  'data-test',
   'role',
   'aria-label',
   'aria-labelledby',
@@ -48,169 +48,58 @@ function isStableClassName(className) {
   return !UNSTABLE_CLASS_PREFIXES.some((prefix) => prefix.test(className))
 }
 
-/**
- * 转义 CSS 选择器中的特殊字符
- * @param {string} str - 需要转义的字符串
- * @returns {string}
- */
-function escapeSelector(str) {
-  return str.replace(/([!"#$%&'()*+,.:;<=>?@[\\\]^`{|}~])/g, '\\$1')
+// 只接受在当前文档中唯一且确实指向原元素的候选。
+function matchesTarget(selector, element) {
+  const matches = element.ownerDocument.querySelectorAll(selector)
+  return matches.length === 1 && matches[0] === element
 }
 
-/**
- * 获取元素的属性选择器
- * @param {Element} element - DOM 元素
- * @returns {string|null}
- */
-function getAttributeSelector(element) {
+function getStableSelector(element) {
+  const tag = window.CSS.escape(element.localName)
   for (const attr of STABLE_ATTRIBUTES) {
     const value = element.getAttribute(attr)
-    if (value) {
-      // 对于 data-* 属性，使用精确匹配
-      if (attr.startsWith('data-')) {
-        return `[${attr}="${escapeSelector(value)}"]`
-      }
-      // 对于 id 和 name，使用精确匹配
-      if (attr === 'id' || attr === 'name') {
-        return `[${attr}="${escapeSelector(value)}"]`
-      }
-      // 对于其他属性，如果值较短，使用精确匹配
-      if (value.length < 50) {
-        return `[${attr}="${escapeSelector(value)}"]`
-      }
-    }
+    const isIdentifier = attr === 'id' || attr === 'name' || attr.startsWith('data-')
+    if (!value || (!isIdentifier && value.length >= 50)) continue
+
+    const candidate = `[${attr}="${window.CSS.escape(value)}"]`
+    if (matchesTarget(candidate, element)) return candidate
+    if (matchesTarget(tag + candidate, element)) return tag + candidate
+  }
+
+  const classes = Array.from(element.classList).filter(isStableClassName).slice(0, 3)
+  if (classes.length) {
+    const candidate = classes.map((name) => `.${window.CSS.escape(name)}`).join('')
+    if (matchesTarget(candidate, element)) return candidate
+    if (matchesTarget(tag + candidate, element)) return tag + candidate
   }
   return null
 }
 
 /**
- * 获取元素的类名选择器
- * @param {Element} element - DOM 元素
- * @returns {string|null}
- */
-function getClassSelector(element) {
-  if (!element.classList?.length) return null
-
-  const stableClasses = Array.from(element.classList).filter(isStableClassName).map(escapeSelector)
-
-  if (stableClasses.length === 0) return null
-
-  // 优先使用单个类名
-  if (stableClasses.length === 1) {
-    return `.${stableClasses[0]}`
-  }
-
-  // 尝试组合类名，但限制数量
-  return `.${stableClasses.slice(0, 3).join('.')}`
-}
-
-/**
- * 获取元素的文本内容选择器
- * @param {Element} element - DOM 元素
- * @returns {string|null}
- */
-function getTextSelector(element) {
-  const text = element.textContent?.trim()
-  if (!text || text.length === 0 || text.length > 50) return null
-
-  const tagName = element.tagName.toLowerCase()
-
-  // 对于按钮和链接，使用文本内容
-  if (tagName === 'button' || tagName === 'a') {
-    return `${tagName}:contains("${escapeSelector(text)}")`
-  }
-
-  return null
-}
-
-/**
- * 获取元素的路径选择器
- * @param {Element} element - DOM 元素
- * @param {number} maxDepth - 最大深度
- * @returns {string}
- */
-function getPathSelector(element, maxDepth = 5) {
-  const path = []
-  let current = element
-  let depth = 0
-
-  while (current && current !== document.body && depth < maxDepth) {
-    let selector = current.tagName.toLowerCase()
-
-    // 如果有 id，直接使用 id 并停止
-    if (current.id) {
-      selector = `#${escapeSelector(current.id)}`
-      path.unshift(selector)
-      break
-    }
-
-    // 添加 nth-child 以提高精确度
-    const siblings = Array.from(current.parentNode?.children || [])
-    const sameTagSiblings = siblings.filter((s) => s.tagName === current.tagName)
-    if (sameTagSiblings.length > 1) {
-      const index = sameTagSiblings.indexOf(current) + 1
-      selector += `:nth-child(${index})`
-    }
-
-    path.unshift(selector)
-    current = current.parentNode
-    depth++
-  }
-
-  return path.join(' > ')
-}
-
-/**
- * 生成元素的唯一选择器
- * @param {Element} element - DOM 元素
- * @returns {string}
+ * 从目标向上寻找唯一属性锚点；没有锚点时保留直至文档根的结构路径。
+ * 同类兄弟的序号使用 nth-of-type，与浏览器的匹配语义一致。
  */
 export function generateSelector(element) {
-  if (!element || element === document.body) return 'body'
+  if (!element || element === element.ownerDocument.body) return 'body'
 
-  // 1. 优先使用 data-testid 等测试属性
-  const attrSelector = getAttributeSelector(element)
-  if (attrSelector) {
-    // 检查是否唯一
-    if (document.querySelectorAll(attrSelector).length === 1) {
-      return attrSelector
+  const path = []
+  for (let current = element; current; current = current.parentElement) {
+    const anchor = getStableSelector(current)
+    if (anchor) {
+      path.unshift(anchor)
+      break
     }
-  }
-
-  // 2. 使用稳定的类名
-  const classSelector = getClassSelector(element)
-  if (classSelector) {
-    // 检查是否唯一
-    if (document.querySelectorAll(classSelector).length === 1) {
-      return classSelector
+    let segment = window.CSS.escape(current.localName)
+    if (current.parentElement) {
+      const siblings = Array.from(current.parentElement.children).filter(
+        (sibling) =>
+          sibling.localName === current.localName && sibling.namespaceURI === current.namespaceURI,
+      )
+      if (siblings.length > 1) segment += `:nth-of-type(${siblings.indexOf(current) + 1})`
     }
+    path.unshift(segment)
   }
-
-  // 3. 使用标签 + 属性组合
-  const tagName = element.tagName.toLowerCase()
-  if (attrSelector) {
-    const combined = `${tagName}${attrSelector}`
-    if (document.querySelectorAll(combined).length === 1) {
-      return combined
-    }
-  }
-
-  // 4. 使用标签 + 类名组合
-  if (classSelector) {
-    const combined = `${tagName}${classSelector}`
-    if (document.querySelectorAll(combined).length === 1) {
-      return combined
-    }
-  }
-
-  // 5. 使用文本内容（针对按钮和链接）
-  const textSelector = getTextSelector(element)
-  if (textSelector) {
-    return textSelector
-  }
-
-  // 6. 使用路径选择器
-  return getPathSelector(element)
+  return path.join(' > ')
 }
 
 /**
@@ -251,28 +140,7 @@ export function optimizeSelector(selector) {
   const elements = document.querySelectorAll(selector)
   if (elements.length === 0) return null
 
-  const element = elements[0]
-
-  // 尝试添加父元素限定
-  let parent = element.parentElement
-  let depth = 0
-  const maxDepth = 3
-
-  while (parent && parent !== document.body && depth < maxDepth) {
-    const parentSelector = generateSelector(parent)
-    const combined = `${parentSelector} > ${selector}`
-
-    const combinedValidation = validateSelector(combined)
-    if (combinedValidation.unique) {
-      return combined
-    }
-
-    parent = parent.parentElement
-    depth++
-  }
-
-  // 如果还是无法唯一，使用路径选择器
-  return getPathSelector(element)
+  return generateSelector(elements[0])
 }
 
 /**

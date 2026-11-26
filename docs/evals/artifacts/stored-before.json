@@ -1,0 +1,82 @@
+{
+  "node": "v24.15.0",
+  "runnerSha256": "7d8edfe43779e31e03b28f71c72d8c8b05934ca31e48d4e77dcbd2fb170d2831",
+  "cases": [
+    {
+      "name": "legacy-tree",
+      "pass": false,
+      "actual": {
+        "actions": {
+          "0": {
+            "type": "if",
+            "children": {
+              "0": {
+                "type": "keypress",
+                "params": {
+                  "modifiers": {
+                    "0": "Shift"
+                  }
+                },
+                "children": {}
+              }
+            }
+          }
+        },
+        "variables": {
+          "0": {
+            "name": "x",
+            "value": {
+              "0": "keep"
+            }
+          }
+        }
+      },
+      "expected": {
+        "actions": [
+          {
+            "type": "if",
+            "children": [
+              {
+                "type": "keypress",
+                "params": {
+                  "modifiers": [
+                    "Shift"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          }
+        ],
+        "variables": [
+          {
+            "name": "x",
+            "value": {
+              "0": "keep"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "normal-arrays",
+      "pass": true
+    },
+    {
+      "name": "empty-legacy",
+      "pass": false,
+      "actual": {
+        "actions": {},
+        "variables": {}
+      },
+      "expected": {
+        "actions": [],
+        "variables": []
+      }
+    },
+    {
+      "name": "malformed-preserved",
+      "pass": true
+    }
+  ]
+}

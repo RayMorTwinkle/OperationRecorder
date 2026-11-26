@@ -88,23 +88,7 @@ async function stopRecording() {
 
     if (response.success && response.data && response.data.actions) {
       const scriptName = `录制脚本 ${new Date().toLocaleString()}`
-      console.log('创建脚本:', scriptName)
-      const script = await scriptsStore.createNewScript(scriptName, '通过录制生成')
-      console.log('脚本创建成功:', script.id, '当前动作数:', script.actions.length)
-
-      // 添加录制的动作到脚本（使用 Promise.all 等待所有动作添加完成）
-      await Promise.all(
-        response.data.actions.map(async (action) => {
-          console.log('添加动作:', action.type, action.params)
-          await scriptsStore.addAction(script.id, action.type, action.params)
-        }),
-      )
-      console.log('添加动作后，动作数:', script.actions.length)
-
-      // 重新加载脚本列表
-      await scriptsStore.loadScripts()
-      console.log('脚本列表已重新加载')
-
+      await scriptsStore.createNewScript(scriptName, '通过录制生成', response.data.actions)
       message.success(
         `录制完成，已创建脚本 "${scriptName}"，共 ${response.data.actions.length} 个动作`,
       )
@@ -119,6 +103,7 @@ async function stopRecording() {
 
 // 执行脚本
 async function executeScript(scriptId) {
+  let progress
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
     if (!tab) {
@@ -132,7 +117,7 @@ async function executeScript(scriptId) {
       return
     }
 
-    message.loading('正在执行脚本...', { duration: 0 })
+    progress = message.loading('正在执行脚本...', { duration: 0 })
 
     const response = await chrome.runtime.sendMessage({
       type: 'EXECUTE_SCRIPT',
@@ -147,6 +132,8 @@ async function executeScript(scriptId) {
     }
   } catch (error) {
     message.error('执行脚本失败: ' + error.message)
+  } finally {
+    progress?.destroy()
   }
 }
 

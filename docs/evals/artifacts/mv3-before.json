@@ -1,0 +1,33 @@
+{
+  "runnerSha256": "0168e84e2903454aab4aa4163023f20c5214274d8c95e8c8f85f56e75e8752f3",
+  "manifestVersion": 3,
+  "manifestSha256": "4fd9009ab31a523e4edc26b3803c1380ca59c753f35d03c3def9b2580e4dfaad",
+  "steps": [
+    {
+      "recorded": {
+        "isArray": false,
+        "keys": [
+          "0",
+          "1"
+        ],
+        "items": [
+          {
+            "type": "navigate"
+          },
+          {
+            "type": "click",
+            "selector": "[id=\"render-1\"]"
+          }
+        ]
+      }
+    },
+    {
+      "popupReportedSuccess": false,
+      "clicked": "1",
+      "afterNavigation": false
+    }
+  ],
+  "browser": "Chrome/155.0.8059.79",
+  "pass": false,
+  "error": "回放未完成或未命中重建后的控件"
+}

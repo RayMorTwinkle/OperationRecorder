@@ -1,6 +1,5 @@
 import { MESSAGE_TYPES, createResponse } from '../render/types/messages.js'
 import { logger } from './logger.js'
-import { getExecutor } from './executor.js'
 import { getScheduler } from './scheduler.js'
 import { getMCPServer } from './mcp-server.js'
 import * as storage from './storage.js'
@@ -8,9 +7,14 @@ import * as storage from './storage.js'
 logger.info('🚀 Background 脚本已启动')
 
 // 初始化核心模块
-const executor = getExecutor()
 const scheduler = getScheduler()
 const mcpServer = getMCPServer()
+const operationTypes = new Set([
+  ...mcpServer.tools.map((tool) => tool.name.toUpperCase()),
+  'EXPORT_ALL_DATA',
+  'IMPORT_ALL_DATA',
+  'CLEAR_ALL_DATA',
+])
 
 // 初始化调度器
 scheduler.init().catch((error) => {
@@ -34,12 +38,15 @@ function handleError(error, context, sendResponse) {
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   logger.debug('收到消息:', request)
 
-  // 处理 OperationRecorder 相关消息
-  handleOperationRecorderMessage(request, sender, sendResponse)
+  // Chrome 要求监听器同步返回 true，才能在异步存储或工具调用完成后回复。
+  if (operationTypes.has(request?.type)) {
+    handleOperationRecorderMessage(request, sendResponse)
+    return true
+  }
 
   // 处理原有的消息
   try {
-    switch (request.type) {
+    switch (request?.type) {
       case MESSAGE_TYPES.OPEN_SIDEPANEL:
         handleOpenSidepanel(sendResponse)
         return true
@@ -66,24 +73,36 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 /**
  * 处理 OperationRecorder 消息
  */
-async function handleOperationRecorderMessage(request, sender, sendResponse) {
+async function handleOperationRecorderMessage(request, sendResponse) {
   try {
-    // 使用 MCP 服务器处理消息
-    const result = await mcpServer.handleMessage(request)
-
-    if (result !== null) {
-      sendResponse(createResponse(true, result))
-      return true
+    if (request.type === 'EXECUTE_SCRIPT') {
+      // 弹窗使用 camelCase，工具接口使用 snake_case。
+      const scriptId = request.script_id ?? request.scriptId
+      const tabId = request.tab_id ?? request.tabId
+      if (typeof scriptId !== 'string' || !scriptId.trim()) {
+        throw new Error('缺少有效的脚本 ID')
+      }
+      if (tabId !== undefined && (!Number.isInteger(tabId) || tabId < 0)) {
+        throw new Error('标签页 ID 必须是非负整数')
+      }
+      request = { ...request, script_id: scriptId, tab_id: tabId }
     }
 
-    // 处理特定的后台消息
-    switch (request.type) {
-      case 'EXECUTE_SCRIPT': {
-        const execResult = await executor.execute(request.scriptId, { tabId: request.tabId })
-        sendResponse(createResponse(execResult.success, execResult))
-        return true
+    const result = await mcpServer.handleMessage(request)
+    if (result !== null) {
+      if (typeof result?.code === 'number' && typeof result.message === 'string') {
+        sendResponse(createResponse(false, result, result.message))
+      } else if (result?.success === false) {
+        sendResponse(
+          createResponse(false, result, result.log?.error || result.message || '执行失败'),
+        )
+      } else {
+        sendResponse(createResponse(true, result))
       }
+      return
+    }
 
+    switch (request.type) {
       case 'EXPORT_ALL_DATA': {
         const exportData = await storage.exportAll()
         sendResponse(createResponse(true, exportData))

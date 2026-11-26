@@ -1,0 +1,53 @@
+vite v7.1.7 building for production...
+transforming...
+[plugin unocss:global:build:scan] [unocss] "virtual:uno.css" is being imported multiple times in different files, using the first occurrence: "/private/tmp/or-baseline-e909/src/render/views/options/__uno.css"
+[plugin unocss:global:build:scan] [unocss] "virtual:uno.css" is being imported multiple times in different files, using the first occurrence: "/private/tmp/or-baseline-e909/src/render/views/options/__uno.css"
+[plugin unocss:global:build:scan] [unocss] "virtual:uno.css" is being imported multiple times in different files, using the first occurrence: "/private/tmp/or-baseline-e909/src/render/views/options/__uno.css"
+✓ 4164 modules transformed.
+src/contentScript/index.js (349:23): Use of eval in "src/contentScript/index.js" is strongly discouraged as it poses security risks and may cause issues with minification.
+rendering chunks...
+[plugin vite:reporter] 
+(!) /private/tmp/or-baseline-e909/src/background/scheduler.js is dynamically imported by /private/tmp/or-baseline-e909/src/background/mcp-server.js but also statically imported by /private/tmp/or-baseline-e909/src/background/index.js, dynamic import will not move module into another chunk.
+
+[unocss] Fetching web fonts: https://fonts.googleapis.com/css2?family=Inter&display=swap
+[unocss] Failed to fetch web fonts: https://fonts.googleapis.com/css2?family=Inter&display=swap
+Error: [unocss] Fetch web fonts timeout.
+    at Timeout._onTimeout (file:///private/tmp/or-baseline-e909/node_modules/.pnpm/@unocss+preset-web-fonts@66.5.2/node_modules/@unocss/preset-web-fonts/dist/index.mjs:301:35)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+The emitted file "img/logo32.png" overwrites a previously emitted file of the same name.
+The emitted file "img/logo16.png" overwrites a previously emitted file of the same name.
+The emitted file "img/logo48.png" overwrites a previously emitted file of the same name.
+The emitted file "img/logo256.png" overwrites a previously emitted file of the same name.
+computing gzip size...
+build/service-worker-loader.js                     0.04 kB
+build/assets/index.js-loader-B4TzjFZk.js           0.34 kB
+build/src/render/views/devtools/devtools.html      0.86 kB │ gzip:  0.38 kB
+build/src/render/views/options/options.html        0.93 kB │ gzip:  0.39 kB
+build/img/logo16.png                               0.93 kB
+build/src/render/views/popup/popup.html            1.00 kB │ gzip:  0.40 kB
+build/src/render/views/sidepanel/sidepanel.html    1.08 kB │ gzip:  0.41 kB
+build/manifest.json                                1.84 kB │ gzip:  0.80 kB
+build/img/logo32.png                               2.54 kB
+build/.vite/manifest.json                          4.27 kB │ gzip:  0.76 kB
+build/img/logo48.png                               4.47 kB
+build/img/logo256.png                             16.06 kB
+build/assets/popup-DgManhaI.css                    1.76 kB │ gzip:  0.56 kB
+build/assets/SettingsOutline-BUXMLg4Z.css         13.04 kB │ gzip:  2.45 kB
+build/assets/chunk-DujLr2DT.js                     0.96 kB │ gzip:  0.63 kB
+build/assets/chunk-CMso6ySp.js                     0.98 kB │ gzip:  0.64 kB
+build/assets/chunk-DQKMUS_g.js                     1.10 kB │ gzip:  0.64 kB
+build/assets/chunk-u_XXrZuz.js                     1.50 kB │ gzip:  0.64 kB
+build/assets/chunk-DabCgp0F.js                     1.92 kB │ gzip:  0.62 kB
+build/assets/chunk-DA4bx9VU.js                     6.41 kB │ gzip:  2.70 kB
+build/assets/chunk-Jod_g7ll.js                    16.88 kB │ gzip:  5.56 kB
+build/assets/chunk-Cfp4sCQ5.js                    21.82 kB │ gzip:  7.51 kB
+build/assets/chunk-fgZtZcFu.js                    21.95 kB │ gzip:  7.46 kB
+build/assets/chunk-Bwn87LBm.js                    23.17 kB │ gzip:  6.96 kB
+build/assets/chunk-BiAxSTPz.js                    34.94 kB │ gzip: 10.65 kB
+build/assets/chunk-BI7I62bj.js                    35.42 kB │ gzip: 11.61 kB
+build/assets/chunk-veoG0YDX.js                    37.73 kB │ gzip: 11.57 kB
+build/assets/chunk-BudOjKBs.js                    85.53 kB │ gzip: 25.46 kB
+build/assets/chunk-DbGeRyAN.js                   101.70 kB │ gzip: 29.26 kB
+build/assets/chunk-2eVNkNbK.js                   164.55 kB │ gzip: 58.36 kB
+✓ built in 8.54s

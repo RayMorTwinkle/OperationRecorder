@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OperationRecorder 是 Chrome 浏览器操作录制器。用交互实验检查回放目标，阅读工程评测，观看中文短片。">
+  <title>OperationRecorder · 浏览器操作录制器</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script src="showcase.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav class="shell" aria-label="主导航">
+  <a href="#main" class="brand"><i aria-hidden="true"></i> OperationRecorder</a>
+  <div class="links"><a href="#lab">定位实验</a><a href="#film">短片</a><a href="https://github.com/RayMorTwinkle/OperationRecorder" lang="en">GitHub ↗</a></div>
+</nav></header>
+<main id="main">
+<section class="hero shell">
+  <div class="intro"><p class="eyebrow"><i></i> Chrome MV3 浏览器扩展</p>
+    <h1>把网页操作<br><em>录下来。</em></h1>
+    <p class="lead">填表、选择、点击。把一遍手工操作保存为可编辑的动作脚本，下次打开扩展，按下回放。</p>
+    <a class="cta" href="#lab">打开定位实验 <span>↓</span></a>
+    <a class="plain" href="https://github.com/RayMorTwinkle/OperationRecorder#readme">安装扩展 ↗</a>
+  </div>
+  <figure class="deck" aria-label="带有双卷盘的操作磁带插画">
+    <div class="cassette" aria-hidden="true"><i class="screw a"></i><i class="screw b"></i><i class="screw c"></i><i class="screw d"></i>
+      <div class="label"><div class="labeltitle"><b>Operation<br>Recorder</b><span>● REC</span></div>
+        <div class="bay"><i class="reel"></i><div class="ticks"></div><i class="reel"></i></div>
+        <div class="stripe"></div><div class="stripe thin"></div>
+      </div><div class="mouth"><i></i><i></i></div>
+    </div>
+    <figcaption><span>操作磁带</span><span aria-hidden="true">RECORD　/　REPLAY</span></figcaption>
+  </figure>
+</section>
+<section id="lab" class="lab"><div class="shell">
+  <p class="eyebrow light">选择器实验室</p><h2>回放会点中哪个按钮？</h2>
+  <p class="lede">切换表达式，让浏览器在同一段示例 DOM 上真实查询。带橙色标记的「生成」是录制时的目标。</p>
+  <div class="console">
+    <div class="controls"><fieldset><legend>选择定位方式</legend>
+      <label><input type="radio" checked name="strategy" value="shared">共用类名</label>
+      <label><input type="radio" name="strategy" value="text">文本伪类</label>
+      <label><input type="radio" name="strategy" value="typed">同类型序号</label>
+      <label><input type="radio" name="strategy" value="attr">唯一属性</label>
+    </fieldset><label class="check"><input id="insert" type="checkbox">在目标前插入同类按钮</label></div>
+    <div class="scope"><div class="screenhead">示例 DOM <span>报表工具栏</span></div>
+      <div class="toolbar" id="fixture"><strong>报表</strong><button class="action" disabled>预览</button><button class="action" data-action="generate" disabled>生成</button></div>
+      <code id="expression"></code><output id="readout" aria-live="polite"></output>
+    </div>
+  </div>
+  <p class="footnote">此实验仅查询上方工具栏。仓库的前后对照另由评测脚本运行。</p>
+</div></section>
+<section id="architecture" class="shell section"><p class="eyebrow">扩展架构</p><h2>从指尖，到动作脚本。</h2>
+  <div class="stages">
+    <article><small>CONTENT SCRIPT</small><h3>录下目标</h3><p>内容脚本监听页面事件，为目标生成选择器，把操作与参数记入动作列表。</p></article>
+    <article><small>SERVICE WORKER</small><h3>逐步执行</h3><p>后台执行器读取脚本，将页面动作交给标签页，记录各步的执行结果和重试次数。</p></article>
+    <article><small>RUNTIME MESSAGE</small><h3>接入调度</h3><p>手动运行和定时任务都有各自入口。MCP 工具桥处理扩展内部消息；外部客户端接入需要另配传输层。</p></article>
+  </div>
+  <div class="evidence"><div><small>真实 DOM · 定位并点击预期元素</small><strong>3/15 → 15/15</strong><a href="evals/artifacts/selector-before.json">基线 JSON</a> · <a href="evals/artifacts/selector-after.json">重构 JSON</a></div>
+    <div><small>模拟 Chrome 消息通道 · 调度契约</small><strong>2/8 → 8/8</strong><a href="evals/artifacts/bridge-before.json">基线 JSON</a> · <a href="evals/artifacts/bridge-after.json">重构 JSON</a></div></div>
+  <a class="textlink" href="evals/refactor-1126-report.md">阅读回归报告与实验口径 ↗</a>
+</section>
+<section id="film" class="film"><div class="shell"><p class="eyebrow light">项目短片</p><h2>看一次操作如何被重放。</h2>
+  <video controls poster="media/promo-cover.jpg" preload="none" playsinline aria-label="OperationRecorder 中文宣传片" src="media/promo.mp4"></video>
+  <p><a href="media/promo.mp4">下载中文宣传片 ↓</a></p>
+</div></section>
+</main>
+<footer class="shell"><strong>OperationRecorder</strong><a href="https://github.com/RayMorTwinkle/OperationRecorder">RayMorTwinkle / GitHub ↗</a></footer>
+</body></html>

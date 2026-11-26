@@ -5,6 +5,7 @@
   "author": "BluerAngala",
   "description": "浏览器自动化操作录制与执行工具，支持可视化编排、定时任务和 MCP 协议供 AI 调用",
   "type": "module",
+  "packageManager": "pnpm@10.34.5",
   "license": "MIT",
   "keywords": [
     "chrome-extension",
@@ -13,11 +14,12 @@
     "create-chrome-ext"
   ],
   "engines": {
-    "node": ">=14.18.0"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "dev": "vite",
-    "build": "pnpm format && vite build",
+    "build": "vite build",
+    "test:bridge": "node docs/evals/artifacts/bridge.mjs .",
     "preview": "vite preview",
     "lint": "eslint . --fix",
     "lint:check": "eslint .",

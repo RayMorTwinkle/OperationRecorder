@@ -1,0 +1,52 @@
+
+> operation-recorder@1.0.0 build /private/tmp/refactor-1126-b4/OperationRecorder
+> vite build
+
+vite v7.1.7 building for production...
+transforming...
+[plugin unocss:global:build:scan] [unocss] "virtual:uno.css" is being imported multiple times in different files, using the first occurrence: "/private/tmp/refactor-1126-b4/OperationRecorder/src/render/views/popup/__uno.css"
+[plugin unocss:global:build:scan] [unocss] "virtual:uno.css" is being imported multiple times in different files, using the first occurrence: "/private/tmp/refactor-1126-b4/OperationRecorder/src/render/views/popup/__uno.css"
+[plugin unocss:global:build:scan] [unocss] "virtual:uno.css" is being imported multiple times in different files, using the first occurrence: "/private/tmp/refactor-1126-b4/OperationRecorder/src/render/views/popup/__uno.css"
+✓ 4165 modules transformed.
+src/contentScript/index.js (349:23): Use of eval in "src/contentScript/index.js" is strongly discouraged as it poses security risks and may cause issues with minification.
+rendering chunks...
+[plugin vite:reporter] 
+(!) /private/tmp/refactor-1126-b4/OperationRecorder/src/background/scheduler.js is dynamically imported by /private/tmp/refactor-1126-b4/OperationRecorder/src/background/mcp-server.js but also statically imported by /private/tmp/refactor-1126-b4/OperationRecorder/src/background/index.js, dynamic import will not move module into another chunk.
+
+The emitted file "img/logo16.png" overwrites a previously emitted file of the same name.
+The emitted file "img/logo32.png" overwrites a previously emitted file of the same name.
+The emitted file "img/logo48.png" overwrites a previously emitted file of the same name.
+The emitted file "img/logo256.png" overwrites a previously emitted file of the same name.
+computing gzip size...
+build/service-worker-loader.js                     0.04 kB
+build/assets/index.js-loader-3079Omd0.js           0.34 kB
+build/src/render/views/devtools/devtools.html      0.86 kB │ gzip:  0.38 kB
+build/src/render/views/options/options.html        0.93 kB │ gzip:  0.39 kB
+build/img/logo16.png                               0.93 kB
+build/src/render/views/popup/popup.html            1.08 kB │ gzip:  0.41 kB
+build/src/render/views/sidepanel/sidepanel.html    1.08 kB │ gzip:  0.41 kB
+build/manifest.json                                1.84 kB │ gzip:  0.80 kB
+build/img/logo32.png                               2.54 kB
+build/.vite/manifest.json                          4.43 kB │ gzip:  0.80 kB
+build/img/logo48.png                               4.47 kB
+build/img/logo256.png                             16.06 kB
+build/assets/popup-DgManhaI.css                    1.76 kB │ gzip:  0.56 kB
+build/assets/SettingsOutline-D2kGRbAb.css         15.31 kB │ gzip:  3.01 kB
+build/assets/chunk-Bj2vZhEI.js                     0.57 kB │ gzip:  0.30 kB
+build/assets/chunk-DujLr2DT.js                     0.96 kB │ gzip:  0.63 kB
+build/assets/chunk-EciyfNmt.js                     0.98 kB │ gzip:  0.64 kB
+build/assets/chunk-B2ReDXgU.js                     1.10 kB │ gzip:  0.64 kB
+build/assets/chunk-u_XXrZuz.js                     1.50 kB │ gzip:  0.64 kB
+build/assets/chunk-CNNF_cbp.js                     1.92 kB │ gzip:  0.62 kB
+build/assets/chunk-DA4bx9VU.js                     6.41 kB │ gzip:  2.70 kB
+build/assets/chunk-DSy8p731.js                    16.88 kB │ gzip:  5.56 kB
+build/assets/chunk-BhEX4xRf.js                    21.95 kB │ gzip:  7.46 kB
+build/assets/chunk-LTrj0S1v.js                    22.32 kB │ gzip:  7.73 kB
+build/assets/chunk-DVx3sdfO.js                    22.57 kB │ gzip:  6.79 kB
+build/assets/chunk-DARBnlvl.js                    34.74 kB │ gzip: 10.63 kB
+build/assets/chunk-aYnqk0TP.js                    35.42 kB │ gzip: 11.61 kB
+build/assets/chunk-DfFdpfhR.js                    37.73 kB │ gzip: 11.57 kB
+build/assets/chunk-cx3VlXrb.js                    85.53 kB │ gzip: 25.46 kB
+build/assets/chunk-9RHG9EDt.js                   101.70 kB │ gzip: 29.26 kB
+build/assets/chunk-BahkgOgO.js                   164.55 kB │ gzip: 58.36 kB
+✓ built in 3.26s

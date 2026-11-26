@@ -1,0 +1,112 @@
+{
+  "browser": "Google Chrome for Testing 155.0.8059.79",
+  "sha256": {
+    "selector-fixtures.html": "2300533112ac092350f716218f70324e0dc003cd8c7bd31fbf617a78400915c1",
+    "run-selectors.py": "d49cf401bc265e9f00e58f4359e1a23ae566648d691552d0846a3b891e6e8241",
+    "src/contentScript/recorder.js": "e116f5edfbec775ffe6a056c0293942e2cdda8b3eafcbaca8e803c305e1649d6",
+    "src/contentScript/selector.js": "7e4cf2e5fe6f0c6f5470883f4250cd586693f07aa05720b20aea396a53d2f07e",
+    "src/render/types/actions.js": "a5b1c175616486f023f0fdca09c6eea02afd480cf019073dd7c1bc1f4d6c2329"
+  },
+  "passed": 3,
+  "total": 15,
+  "cases": [
+    {
+      "name": "stable-id",
+      "selector": "[id=\"save\"]",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "text-button",
+      "selector": "button:contains(\"取消\")",
+      "error": "Failed to execute 'querySelectorAll' on 'Document': 'button:contains(\"取消\")' is not a valid selector.",
+      "pass": false
+    },
+    {
+      "name": "text-link",
+      "selector": "a:contains(\"首页\")",
+      "error": "Failed to execute 'querySelectorAll' on 'Document': 'a:contains(\"首页\")' is not a valid selector.",
+      "pass": false
+    },
+    {
+      "name": "mixed-siblings",
+      "selector": "main > span:nth-child(2)",
+      "count": 1,
+      "correctTarget": false,
+      "pass": false
+    },
+    {
+      "name": "duplicate-parent-id",
+      "selector": "#item > span",
+      "count": 2,
+      "correctTarget": false,
+      "pass": false
+    },
+    {
+      "name": "deep-repeated-tree",
+      "selector": "div > div > div > div > span",
+      "count": 2,
+      "correctTarget": false,
+      "pass": false
+    },
+    {
+      "name": "dynamic-id",
+      "selector": "[id=\"render1\"]",
+      "count": 0,
+      "correctTarget": false,
+      "pass": false
+    },
+    {
+      "name": "duplicate-name",
+      "selector": "main > input:nth-child(2)",
+      "count": 1,
+      "correctTarget": false,
+      "pass": false
+    },
+    {
+      "name": "ancestor-anchor",
+      "selector": "main > section > span",
+      "count": 2,
+      "correctTarget": false,
+      "pass": false
+    },
+    {
+      "name": "unstable-class",
+      "selector": "main > span",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "leading-digit-class",
+      "error": "录制未生成点击步骤",
+      "pass": false
+    },
+    {
+      "name": "spaces-in-parent-id",
+      "selector": "#two words > span",
+      "count": 0,
+      "correctTarget": false,
+      "pass": false
+    },
+    {
+      "name": "quoted-label",
+      "selector": "[aria-label=\"打开\\\"草稿\\\"\"]",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "multiline-label",
+      "error": "录制未生成点击步骤",
+      "pass": false
+    },
+    {
+      "name": "repeated-label",
+      "selector": "button:contains(\"同名\")",
+      "error": "Failed to execute 'querySelectorAll' on 'Document': 'button:contains(\"同名\")' is not a valid selector.",
+      "pass": false
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "node": "v24.15.0",
+  "results": [
+    {
+      "name": "async_list",
+      "passed": true,
+      "observed": {
+        "retained": true,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "scripts": []
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364416
+          }
+        ],
+        "calls": []
+      }
+    },
+    {
+      "name": "popup_arguments",
+      "passed": true,
+      "observed": {
+        "retained": true,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "success": true,
+              "log": {}
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364416
+          }
+        ],
+        "calls": [
+          [
+            "demo",
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "name": "tool_arguments",
+      "passed": true,
+      "observed": {
+        "retained": true,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "success": true,
+              "log": {}
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364417
+          }
+        ],
+        "calls": [
+          [
+            "demo",
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "name": "missing_id",
+      "passed": true,
+      "observed": {
+        "retained": true,
+        "replies": [
+          {
+            "success": false,
+            "data": null,
+            "message": "缺少有效的脚本 ID",
+            "traceId": null,
+            "timestamp": 1795708364417
+          }
+        ],
+        "calls": []
+      }
+    },
+    {
+      "name": "invalid_tab",
+      "passed": true,
+      "observed": {
+        "retained": true,
+        "replies": [
+          {
+            "success": false,
+            "data": null,
+            "message": "标签页 ID 必须是非负整数",
+            "traceId": null,
+            "timestamp": 1795708364417
+          }
+        ],
+        "calls": []
+      }
+    },
+    {
+      "name": "throw_reason",
+      "passed": true,
+      "observed": {
+        "retained": true,
+        "replies": [
+          {
+            "success": false,
+            "data": {
+              "code": -32000,
+              "message": "busy"
+            },
+            "message": "busy",
+            "traceId": null,
+            "timestamp": 1795708364417
+          }
+        ],
+        "calls": [
+          [
+            "throws",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "name": "step_reason",
+      "passed": true,
+      "observed": {
+        "retained": true,
+        "replies": [
+          {
+            "success": false,
+            "data": {
+              "success": false,
+              "log": {
+                "error": "step failed"
+              }
+            },
+            "message": "step failed",
+            "traceId": null,
+            "timestamp": 1795708364417
+          }
+        ],
+        "calls": [
+          [
+            "fails",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unowned",
+      "passed": true,
+      "observed": {
+        "retained": false,
+        "replies": [],
+        "calls": []
+      }
+    }
+  ]
+}

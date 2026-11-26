@@ -1,0 +1,22 @@
+{
+  "node": "v24.15.0",
+  "runnerSha256": "7d8edfe43779e31e03b28f71c72d8c8b05934ca31e48d4e77dcbd2fb170d2831",
+  "cases": [
+    {
+      "name": "legacy-tree",
+      "pass": true
+    },
+    {
+      "name": "normal-arrays",
+      "pass": true
+    },
+    {
+      "name": "empty-legacy",
+      "pass": true
+    },
+    {
+      "name": "malformed-preserved",
+      "pass": true
+    }
+  ]
+}

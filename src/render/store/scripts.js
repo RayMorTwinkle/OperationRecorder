@@ -3,6 +3,7 @@
  * 使用 Pinia 管理脚本数据
  */
 
+import { restoreScripts } from '../types/script-storage.js'
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import {
@@ -17,11 +18,11 @@ import {
 const storageAPI = {
   async getScripts() {
     const result = await chrome.storage.local.get('scripts')
-    return result.scripts || {}
+    return restoreScripts(result.scripts || {})
   },
   async saveScript(script) {
     const scripts = await this.getScripts()
-    scripts[script.id] = script
+    scripts[script.id] = JSON.parse(JSON.stringify(script))
     await chrome.storage.local.set({ scripts })
   },
   async deleteScript(scriptId) {
@@ -67,8 +68,9 @@ export const useScriptsStore = defineStore('scripts', () => {
     }
   }
 
-  async function createNewScript(name, description = '') {
+  async function createNewScript(name, description = '', recordedActions = []) {
     const script = createScript(name, description)
+    script.actions = recordedActions.map(({ type, params }) => createAction(type, params))
     await saveScript(script)
     return script
   }

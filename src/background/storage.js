@@ -3,6 +3,7 @@
  * 提供统一的存储 API，支持 local 和 sync 存储区域
  */
 
+import { restoreScripts } from '../render/types/script-storage.js'
 import { DEFAULT_SETTINGS } from '../render/types/actions.js'
 
 // 存储区域类型
@@ -81,7 +82,7 @@ export async function clear() {
  */
 export async function getScripts() {
   const result = await get('scripts')
-  return result.scripts || {}
+  return restoreScripts(result.scripts || {})
 }
 
 /**

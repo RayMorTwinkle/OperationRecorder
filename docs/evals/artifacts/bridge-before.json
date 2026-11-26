@@ -1,0 +1,191 @@
+{
+  "node": "v24.15.0",
+  "results": [
+    {
+      "name": "async_list",
+      "passed": false,
+      "observed": {
+        "retained": false,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "scripts": []
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364450
+          }
+        ],
+        "calls": []
+      },
+      "reason": "Expected values to be strictly equal:\n\nfalse !== true\n"
+    },
+    {
+      "name": "popup_arguments",
+      "passed": false,
+      "observed": {
+        "retained": false,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "code": -32000,
+              "message": "missing script"
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364451
+          }
+        ],
+        "calls": [
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     undefined,\n+     undefined\n-     'demo',\n-     4\n    ]\n  ]\n"
+    },
+    {
+      "name": "tool_arguments",
+      "passed": true,
+      "observed": {
+        "retained": false,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "success": true,
+              "log": {}
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364451
+          }
+        ],
+        "calls": [
+          [
+            "demo",
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "name": "missing_id",
+      "passed": false,
+      "observed": {
+        "retained": false,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "code": -32000,
+              "message": "missing script"
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364451
+          }
+        ],
+        "calls": [
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   [\n+     undefined,\n+     undefined\n+   ]\n+ ]\n- []\n"
+    },
+    {
+      "name": "invalid_tab",
+      "passed": false,
+      "observed": {
+        "retained": false,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "success": true,
+              "log": {}
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364451
+          }
+        ],
+        "calls": [
+          [
+            "demo",
+            "4"
+          ]
+        ]
+      },
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   [\n+     'demo',\n+     '4'\n+   ]\n+ ]\n- []\n"
+    },
+    {
+      "name": "throw_reason",
+      "passed": false,
+      "observed": {
+        "retained": false,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "code": -32000,
+              "message": "busy"
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364452
+          }
+        ],
+        "calls": [
+          [
+            "throws",
+            null
+          ]
+        ]
+      },
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     true,\n+     ''\n-     false,\n-     'busy'\n    ]\n  ]\n"
+    },
+    {
+      "name": "step_reason",
+      "passed": false,
+      "observed": {
+        "retained": false,
+        "replies": [
+          {
+            "success": true,
+            "data": {
+              "success": false,
+              "log": {
+                "error": "step failed"
+              }
+            },
+            "message": "",
+            "traceId": null,
+            "timestamp": 1795708364452
+          }
+        ],
+        "calls": [
+          [
+            "fails",
+            null
+          ]
+        ]
+      },
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     true,\n+     ''\n-     false,\n-     'step failed'\n    ]\n  ]\n"
+    },
+    {
+      "name": "unowned",
+      "passed": true,
+      "observed": {
+        "retained": false,
+        "replies": [],
+        "calls": []
+      }
+    }
+  ]
+}

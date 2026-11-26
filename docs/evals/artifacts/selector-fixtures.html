@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>录制定位回归</title>
+<body><main></main><pre id="results"></pre><script type="module">
+import Recorder from './src/contentScript/recorder.js'
+const area = document.querySelector('main')
+const cases = [
+  ['stable-id', '<button id="save">保存</button>', 'button'],
+  ['text-button', '<button>保存</button><button>取消</button>', 'button:last-child'],
+  ['text-link', '<a>返回</a><a>首页</a>', 'a:last-child'],
+  ['mixed-siblings', '<i></i><span></span><span></span>', 'span:last-child'],
+  ['duplicate-parent-id', '<div id="item"><span></span></div>'.repeat(2), 'div:last-child span'],
+  ['deep-repeated-tree', ('<div>'.repeat(7) + '<span></span>' + '</div>'.repeat(7)).repeat(2), 'main > div:last-child span'],
+  ['dynamic-id', '<button id="render1" data-testid="save">存档</button>', 'button', 'remount'],
+  ['duplicate-name', '<input name="item"><input name="item" data-testid="second">', 'input:last-child', 'prepend'],
+  ['ancestor-anchor', '<section data-testid="box"><i></i><span></span></section>', 'span', 'sibling-section'],
+  ['unstable-class', '<span class="css-hash1"></span>', 'span', 'class-change'],
+  ['leading-digit-class', '<span class="123item"></span>', 'span'],
+  ['spaces-in-parent-id', '<div id="two words"><span></span></div>', 'span'],
+  ['quoted-label', '<button aria-label=\'打开"草稿"\'></button>', 'button'],
+  ['multiline-label', '<button aria-label="打开&#10;草稿"></button>', 'button'],
+  ['repeated-label', '<section><button>同名</button></section>'.repeat(2), 'section:last-child button'],
+]
+const rows = []
+for (const [name, markup, target, mutation] of cases) {
+  area.innerHTML = markup
+  let expected = area.querySelector(target)
+  const recorder = new Recorder()
+  let selector = null
+  try {
+    recorder.start()
+    expected.click()
+    selector = recorder.getActions().find(a => a.type === 'click')?.params.selector
+    recorder.stop()
+    if (!selector) throw Error('录制未生成点击步骤')
+    if (mutation === 'remount') {
+      const replacement = expected.cloneNode(true)
+      replacement.id = 'render2'
+      expected.replaceWith(replacement)
+      expected = replacement
+    }
+    if (mutation === 'prepend') area.prepend(document.createElement('input'))
+    if (mutation === 'sibling-section') area.insertAdjacentHTML('afterbegin', '<section><span></span></section>')
+    if (mutation === 'class-change') expected.className = 'css-hash2'
+    let clicked = null
+    area.addEventListener('click', e => { clicked = e.target }, { once: true })
+    const count = document.querySelectorAll(selector).length
+    document.querySelector(selector)?.click()
+    rows.push({name, selector, count, correctTarget: clicked === expected, pass: count === 1 && clicked === expected})
+  } catch (error) {
+    rows.push({name, selector, error: error.message, pass: false})
+  } finally {
+    if (recorder.getStatus().status !== 'idle') recorder.stop()
+  }
+}
+document.querySelector('#results').textContent = JSON.stringify(rows)
+</script></body></html>

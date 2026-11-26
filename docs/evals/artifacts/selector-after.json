@@ -1,0 +1,119 @@
+{
+  "browser": "Google Chrome for Testing 155.0.8059.79",
+  "sha256": {
+    "selector-fixtures.html": "2300533112ac092350f716218f70324e0dc003cd8c7bd31fbf617a78400915c1",
+    "run-selectors.py": "d49cf401bc265e9f00e58f4359e1a23ae566648d691552d0846a3b891e6e8241",
+    "src/contentScript/recorder.js": "e116f5edfbec775ffe6a056c0293942e2cdda8b3eafcbaca8e803c305e1649d6",
+    "src/contentScript/selector.js": "69d347384132b076486808e808f31db8e8e4cbbb41e72826104a1fe5130a1f33",
+    "src/render/types/actions.js": "a5b1c175616486f023f0fdca09c6eea02afd480cf019073dd7c1bc1f4d6c2329"
+  },
+  "passed": 15,
+  "total": 15,
+  "cases": [
+    {
+      "name": "stable-id",
+      "selector": "[id=\"save\"]",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "text-button",
+      "selector": "html > body > main > button:nth-of-type(2)",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "text-link",
+      "selector": "html > body > main > a:nth-of-type(2)",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "mixed-siblings",
+      "selector": "html > body > main > span:nth-of-type(2)",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "duplicate-parent-id",
+      "selector": "html > body > main > div:nth-of-type(2) > span",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "deep-repeated-tree",
+      "selector": "html > body > main > div:nth-of-type(2) > div > div > div > div > div > div > span",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "dynamic-id",
+      "selector": "[data-testid=\"save\"]",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "duplicate-name",
+      "selector": "[data-testid=\"second\"]",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "ancestor-anchor",
+      "selector": "[data-testid=\"box\"] > span",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "unstable-class",
+      "selector": "html > body > main > span",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "leading-digit-class",
+      "selector": ".\\31 23item",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "spaces-in-parent-id",
+      "selector": "[id=\"two\\ words\"] > span",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "quoted-label",
+      "selector": "[aria-label=\"打开\\\"草稿\\\"\"]",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "multiline-label",
+      "selector": "[aria-label=\"打开\\a 草稿\"]",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    },
+    {
+      "name": "repeated-label",
+      "selector": "html > body > main > section:nth-of-type(2) > button",
+      "count": 1,
+      "correctTarget": true,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+
+/private/tmp/refactor-1126-b4/OperationRecorder/src/background/executor.js
+    8:13  warning  'idb' is defined but never used. Allowed unused vars must match /^_/u               no-unused-vars
+  149:31  warning  'options' is assigned a value but never used. Allowed unused args must match /^_/u  no-unused-vars
+
+/private/tmp/refactor-1126-b4/OperationRecorder/src/background/mcp-server.js
+  274:35  warning  'full_page' is assigned a value but never used. Allowed unused args must match /^_/u  no-unused-vars
+
+/private/tmp/refactor-1126-b4/OperationRecorder/src/contentScript/recorder.js
+    7:28  warning  'getElementInfo' is defined but never used. Allowed unused vars must match /^_/u    no-unused-vars
+  256:16  warning  'event' is defined but never used. Allowed unused args must match /^_/u             no-unused-vars
+  292:11  warning  'tagName' is assigned a value but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+/private/tmp/refactor-1126-b4/OperationRecorder/src/render/components/ScriptEditor.vue
+  23:7  warning  'emit' is assigned a value but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+/private/tmp/refactor-1126-b4/OperationRecorder/src/render/store/scripts.js
+  10:3  warning  'ACTION_TYPES' is defined but never used. Allowed unused vars must match /^_/u      no-unused-vars
+  14:3  warning  'EXECUTION_STATUS' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+/private/tmp/refactor-1126-b4/OperationRecorder/src/render/views/options/Options.vue
+   2:10  warning  'ref' is defined but never used. Allowed unused vars must match /^_/u                 no-unused-vars
+   4:3   warning  'SettingsOutline' is defined but never used. Allowed unused vars must match /^_/u     no-unused-vars
+   5:3   warning  'ServerOutline' is defined but never used. Allowed unused vars must match /^_/u       no-unused-vars
+   6:3   warning  'TimeOutline' is defined but never used. Allowed unused vars must match /^_/u         no-unused-vars
+   7:3   warning  'RefreshOutline' is defined but never used. Allowed unused vars must match /^_/u      no-unused-vars
+   8:3   warning  'DownloadOutline' is defined but never used. Allowed unused vars must match /^_/u     no-unused-vars
+   9:3   warning  'CloudUploadOutline' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+  10:3   warning  'TrashOutline' is defined but never used. Allowed unused vars must match /^_/u        no-unused-vars
+
+/private/tmp/refactor-1126-b4/OperationRecorder/src/render/views/popup/Popup.vue
+   2:10  warning  'ref' is defined but never used. Allowed unused vars must match /^_/u                      no-unused-vars
+   4:3   warning  'PlayOutline' is defined but never used. Allowed unused vars must match /^_/u              no-unused-vars
+   5:3   warning  'PauseOutline' is defined but never used. Allowed unused vars must match /^_/u             no-unused-vars
+   6:3   warning  'StopOutline' is defined but never used. Allowed unused vars must match /^_/u              no-unused-vars
+   7:3   warning  'RecordingOutline' is defined but never used. Allowed unused vars must match /^_/u         no-unused-vars
+   8:3   warning  'SettingsOutline' is defined but never used. Allowed unused vars must match /^_/u          no-unused-vars
+   9:3   warning  'ListOutline' is defined but never used. Allowed unused vars must match /^_/u              no-unused-vars
+  10:3   warning  'AddOutline' is defined but never used. Allowed unused vars must match /^_/u               no-unused-vars
+  11:3   warning  'TrashOutline' is defined but never used. Allowed unused vars must match /^_/u             no-unused-vars
+  12:3   warning  'DownloadOutline' is defined but never used. Allowed unused vars must match /^_/u          no-unused-vars
+  13:3   warning  'CloudUploadOutline' is defined but never used. Allowed unused vars must match /^_/u       no-unused-vars
+  20:7   warning  'recordingStore' is assigned a value but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+/private/tmp/refactor-1126-b4/OperationRecorder/src/render/views/popup/PopupContent.vue
+  23:7  warning  'activeTab' is assigned a value but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+✖ 30 problems (0 errors, 30 warnings)
+
