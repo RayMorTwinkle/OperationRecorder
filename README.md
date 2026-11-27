@@ -1,16 +1,110 @@
 <div align="center">
-<img src="assets/logo.svg" alt="" width="80">
+  <img src="assets/logo.svg" alt="OperationRecorder 标志" width="88">
 
-# OperationRecorder · 浏览器操作录制器
+  # OperationRecorder
 
-把网页上的一串点击和输入存成脚本，下次在扩展弹窗里按播放。
+  **录好这一次，留给下一次。**
 
-[展示站（发布后）](https://raymortwinkle.github.io/OperationRecorder/) · [离线演示文件](docs/index.html) · [中文发布短片](docs/media/promo.mp4) · [回归评测](docs/evals/refactor-1126-report.md) · [English · 旧版指南](README_en.md)
+  一款 Chrome 浏览器操作录制器，把重复的点击和输入变成可以重放的脚本。
+
+  [![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](src/manifest.js)
+  [![Vue 3](https://img.shields.io/badge/Vue-3-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white)](package.json)
+  [![License MIT](https://img.shields.io/badge/License-MIT-F5B942?style=for-the-badge)](LICENSE)
+  [![在线体验](https://img.shields.io/badge/在线体验-GitHub%20Pages-7C5CFC?style=for-the-badge&logo=github&logoColor=white)](https://raymortwinkle.github.io/OperationRecorder/)
+  [![中文宣传片](https://img.shields.io/badge/中文宣传片-点击观看-EC5D8A?style=for-the-badge&logo=youtube&logoColor=white)](https://raymortwinkle.github.io/OperationRecorder/media/promo.mp4)
+  [![GitHub Stars](https://img.shields.io/github/stars/RayMorTwinkle/OperationRecorder?style=for-the-badge&logo=github&label=Star&color=F5B942)](https://github.com/RayMorTwinkle/OperationRecorder)
+
+  [✨ 在线交互体验站](https://raymortwinkle.github.io/OperationRecorder/) · [🎬 观看中文宣传片](https://raymortwinkle.github.io/OperationRecorder/media/promo.mp4) · [🚀 3 分钟上手](#quick-start) · [📊 实测对比](#evaluation) · [🏗️ 核心架构](#architecture)
 </div>
 
-## 先试一次
+<div align="center">
+  <a href="https://raymortwinkle.github.io/OperationRecorder/media/promo.mp4">
+    <img src="docs/media/showcase-1.png" alt="宣传片封面：明天，还要再点一遍？点击观看中文宣传片" width="100%">
+  </a>
+  <p><strong>▶ 点击封面，观看中文宣传片</strong> · <a href="https://raymortwinkle.github.io/OperationRecorder/">打开在线交互体验站 ↗</a></p>
+  <video controls width="100%" poster="docs/media/promo-cover.jpg" src="https://raymortwinkle.github.io/OperationRecorder/media/promo.mp4">
+    你的阅读器不支持内嵌视频，请<a href="https://raymortwinkle.github.io/OperationRecorder/media/promo.mp4">点击这里观看</a>。
+  </video>
+  <p><sub>部分阅读器（包括 GitHub README）可能不显示内嵌播放器，点击封面或视频链接即可观看。画面为宣传演示，非扩展界面截图。</sub></p>
+</div>
 
-下载仓库后，用浏览器打开 `docs/index.html` 即可体验离线演示。要在自己的页面录制，请加载 Chrome 扩展。
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/media/showcase-2.png" alt="宣传画面：按下回放，跟着步骤走"><br><strong>▶ 按下回放，跟着步骤走</strong><br><sub>从操作到执行记录，看看流程走到了哪一步。</sub></td>
+    <td width="50%" align="center"><img src="docs/media/showcase-3.png" alt="宣传画面：录好这一次，留给下一次"><br><strong>✦ 录一次，留给下一次</strong><br><sub>从你最常重复的那件小事开始。</sub></td>
+  </tr>
+</table>
+
+## 💡 为什么做它？
+
+每周都要打开同一张报表、选同一个条件、点同一个按钮？🔁 这些小动作单次不费劲，重复起来却很磨人。
+
+OperationRecorder 把你在网页上的点击和输入录成脚本，下一次打开扩展弹窗就能重放。🎬 先亲手做一遍，再把重复留给浏览器。
+
+## ✨ 核心亮点
+
+- 🎥 **边操作，边录制**：在普通网页上点击、输入，停止后把动作保存成脚本。
+- ▶️ **一键重放**：从扩展弹窗选择脚本，让浏览器按步骤执行。
+- 🛠️ **脚本可以调整**：改名、调整或删除步骤，也可以导出 JSON；设置页支持数据备份。
+- 🎯 **更留意点中的是谁**：新录制的选择器会验证唯一性和目标身份，优先尝试稳定标识。
+- ⏰ **按计划执行**：通过 Chrome alarms 调度任务，浏览器需要保持运行。
+- 🧩 **内部工具桥**：扩展内的 MCP 分发器处理工具调用；外部客户端连接需要另配传输层。
+
+<a id="architecture"></a>
+## 🏗️ 工作原理
+
+一次录制，经过保存，再由后台带着页面执行器逐步重放：
+
+```mermaid
+flowchart LR
+    U["👆 用户操作网页"] --> R["🎥 内容脚本<br/>录制事件与定位目标"]
+    R --> P["🧩 扩展弹窗<br/>管理脚本"]
+    P --> S["💾 本地扩展存储"]
+    S --> B["⚙️ 后台执行器"]
+    P -->|"发起播放"| B
+    T["⏰ Chrome alarms"] -->|"计划任务"| B
+    B --> C["▶️ 内容脚本<br/>定位并执行动作"]
+    C --> W["🌐 目标网页"]
+```
+
+<details>
+<summary>🔎 看看代码入口与使用边界</summary>
+
+- 录制与定位：[`recorder.js`](src/contentScript/recorder.js) 和 [`selector.js`](src/contentScript/selector.js)；弹窗和状态管理：[`popup/`](src/render/views/popup/) 与 [`store/`](src/render/store/)。
+- 后台分发与回放：[`index.js`](src/background/index.js)、[`mcp-server.js`](src/background/mcp-server.js)、[`executor.js`](src/background/executor.js)；页面执行：[`contentScript/index.js`](src/contentScript/index.js)。
+- 调度与存储：[`scheduler.js`](src/background/scheduler.js) 和 [`storage.js`](src/background/storage.js)。脚本、设置和执行记录保存在当前浏览器配置的本地扩展存储中。
+- 内部 MCP 分发器提供工具列表和 JSON-RPC 调用逻辑，当前没有供外部进程连接的网络监听服务，设置中的端口字段不能当作外部接入地址。动作模型、页面执行器和调度器各有支持范围。
+- 结构路径仍可能受同类兄弟重排影响；旧脚本中已有的错误或非法选择器需要重录相关步骤。
+
+</details>
+
+<a id="evaluation"></a>
+## 📊 实测改善：Before vs After
+
+不只看「有没有执行」，也看**是不是点中了正确的控件**。以下是同一组回归用例在基线 `backup1126` 和本次重构后的对比：
+
+| 回归项目 | Before | After | 验证了什么？ |
+| --- | ---: | ---: | --- |
+| 🎯 Chrome 合成 DOM 定位 | **3 / 15** | **15 / 15** | 选择器合法、唯一匹配，且指定控件收到点击 |
+| 🔌 Node 后台消息契约 | **2 / 8** | **8 / 8** | 消息保活、执行参数、错误回传与未知消息 |
+| 📦 历史脚本读回 | **2 / 4** | **4 / 4** | 已知数组字段恢复，并保留正常数据与无法识别的形状 |
+| ▶️ 加载扩展后录制与播放 | **失败** | **通过** | 保存、重放和重新导航后目标再次收到点击 |
+
+> 这些是特定合成夹具和冒烟测试的结果，**不是任意真实网站的回放成功率或性能数据**。
+
+<details>
+<summary>📐 展开评测口径与复现证据</summary>
+
+定位测试使用 15 个人工构造的页面场景，直接加载源码模块；不覆盖扩展安装、后台消息、跨文档导航或真实网站，也没有采集耗时。后台消息契约测试使用 IO 替身，不包含外部 MCP 客户端连接。端到端冒烟测试加载生产构建，在本地合成页面和实际弹窗页面中操作，但未打开浏览器工具栏原生浮窗。历史脚本兼容仅恢复已知数组字段中的连续数字键对象；非连续数字键对象保持原样。
+
+查看[完整评测报告、原始记录与复跑命令](docs/evals/refactor-1126-report.md)，以及[后台调度桥报告](docs/evals/bridge-report.md)。
+
+</details>
+
+<a id="quick-start"></a>
+## 🚀 3 分钟本地跑起来
+
+准备 **Node.js 22.12+** 和 **pnpm 10**，然后在终端运行：
 
 ```sh
 git clone https://github.com/RayMorTwinkle/OperationRecorder.git
@@ -19,43 +113,31 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-在 `chrome://extensions/` 打开开发者模式，选择「加载已解压的扩展程序」，指向生成的 `build/` 目录。建议使用 Node.js 22.12+ 与 pnpm 10。打开一个普通网页并刷新，在弹窗中开始录制，点击页面按钮、填写测试文本，再点停止。保存的脚本会出现在列表里。将页面恢复到录制前的状态，点 ▶ 重放。
+1. 打开 Chrome 的 `chrome://extensions/`，开启「开发者模式」。
+2. 点击「加载已解压的扩展程序」，选择仓库生成的 `build/` 目录。
+3. 打开并刷新一个普通网页，在扩展弹窗中开始录制；点击按钮、输入测试文本，然后停止并保存。
+4. 将页面恢复到录制前的状态，在脚本列表中点 **▶**，看看它重放你的操作。
 
-脚本可以改名、调整步骤、删除步骤和导出 JSON。设置页可备份数据。定时调度依赖 Chrome 的 alarms，浏览器需要运行。录制的输入值会进入脚本，分享前请检查导出的内容。浏览器内部设置页不支持注入；本地文件需要在扩展详情中允许访问文件网址。
+> 想先看看？打开[在线交互体验站](https://raymortwinkle.github.io/OperationRecorder/)，或直接用浏览器打开本地的 [`docs/index.html`](docs/index.html)。展示站用于体验定位示例；在自己的网页录制仍需加载扩展。
 
-## 为什么要验证点中了谁
+<details>
+<summary>🧭 使用前的小提示</summary>
 
-同一行里依次放一个图标、两个标签。录制时点第二个标签，旧版在同类标签里数到二，把结果写作 `:nth-child(2)`。重放时浏览器按所有孩子计数，点中第一个标签。查询成功、命中唯一、没有异常，用户的操作却执行错了。
+- 录制的输入值会进入脚本，分享导出的内容前请检查。
+- 浏览器内部设置页不支持注入；本地文件需要在扩展详情中允许访问文件网址。
+- 开发模式运行 `pnpm dev`；静态检查运行 `pnpm lint:check`；打包运行 `pnpm zip`。`pnpm format` 会改写文件。
 
-此次重构让定位器逐项验证候选属性的唯一性和目标身份。控件有稳定标识时优先使用它；缺少标识时，从可识别的祖先或文档根构造路径，按同类型兄弟输出 `:nth-of-type()`。同类兄弟重排仍可能影响结构路径，已有脚本里保存的错误选择器需要重录相关步骤。
+</details>
 
-| 离线回归 | 基线 | 本次 | 验收条件 |
-| --- | ---: | ---: | --- |
-| Chrome 合成 DOM 定位 | 3 / 15 | 15 / 15 | 录制得到合法 CSS，唯一匹配且指定控件收到点击 |
-| Node 后台调度契约 | 2 / 8 | 8 / 8 | 分项核对消息保活、执行参数、错误回传和未知消息 |
-| 历史脚本读回 | 2 / 4 | 4 / 4 | 恢复已知字段中的数组，保留正常数据及无法识别的形状 |
-| 加载扩展后的录制与播放 | 失败 | 通过 | 在弹窗录制、保存、执行；页面重新导航更换按钮 ID 后，按钮收到第二次点击 |
+## 📚 延伸阅读 & 许可
 
-端到端测试发现，旧版弹窗可能把 Vue 响应式动作数组保存成数字键对象。新录制现在一次写入完整脚本；读取历史数据时，已知数组字段中的连续数字键可以还原。定位夹具、带 IO 替身的后台测试和实际加载扩展的冒烟测试分别记录，样本不能用来估算真实网站成功率或延迟。[定位证据与复跑命令](docs/evals/refactor-1126-report.md) · [调度证据与复跑命令](docs/evals/bridge-report.md)
+- ✨ [在线交互体验站](https://raymortwinkle.github.io/OperationRecorder/) · 🎬 [中文宣传片](https://raymortwinkle.github.io/OperationRecorder/media/promo.mp4)
+- 📊 [重构评测报告](docs/evals/refactor-1126-report.md) · 🔌 [后台调度桥报告](docs/evals/bridge-report.md) · 🌐 [English · 旧版指南](README_en.md)
+- 👋 [Ray 的个人主页](https://raymor.top) · 📄 [MIT 开源许可](LICENSE)
 
-## 从录制到重放
+项目使用 Vue 3、Pinia 与 Naive UI，扩展脚手架源自 [BluerAngala 的 template-chrome-crx-vue-js](https://gitcode.com/BluerAngala/template-chrome-crx-vue-js)。
 
-| 环节 | 代码入口 | 职责 |
-| --- | --- | --- |
-| 记录 | `src/contentScript/recorder.js` 与 `selector.js` | 捕获页面事件，将目标和参数写成动作 |
-| 管理 | `src/render/views/popup/` 与 `src/render/store/` | 控制录制、保存脚本、发起播放 |
-| 调用 | `src/background/index.js` 与 `mcp-server.js` | 分派扩展内部消息，将弹窗的脚本与标签页参数交给工具，返回执行结果 |
-| 回放 | `src/background/executor.js` 与 `src/contentScript/index.js` | 后台推进步骤，页面端定位元素并执行动作 |
-| 调度 | `src/background/scheduler.js` | 使用 Chrome alarms 检查计划 |
-| 保存 | `src/background/storage.js` | 用当前浏览器配置的本地扩展存储保存脚本、设置和执行记录 |
-
-内部 MCP 分发器提供工具列表和 JSON-RPC 调用逻辑。当前版本尚未提供外部进程可连接的网络监听服务。设置中的端口字段不能作为外部客户端接入地址。动作模型、页面执行器和调度器各有支持范围，完整实现见源码。
-
-## 开发与许可
-
-- `pnpm dev` 启动 Vite 开发模式。
-- `pnpm build` 生成可加载扩展。格式化单独运行 `pnpm format`，此命令会改写文件。
-- `pnpm lint:check` 只检查静态规则。
-- `pnpm zip` 打包扩展。原有 CRX 签名入口与登录组件保留。
-
-项目使用 MIT 许可。扩展脚手架源自 BluerAngala 的 template-chrome-crx-vue-js，界面使用 Vue 3、Pinia 与 Naive UI。[LICENSE](LICENSE) · [原始脚手架](https://gitcode.com/BluerAngala/template-chrome-crx-vue-js)
+<div align="center">
+  <p>如果它帮你省下了重复点击，欢迎点个 ⭐ Star，让更多人发现它。</p>
+  <strong>把时间留给更有意思的事。</strong>
+</div>
